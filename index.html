@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Animación 3D con scroll — modelo interactivo construido para el rendimiento." />
+  <title>3D Scroll Animation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <section>
+
+    <div class="header-1">
+      <h1>SCROLL TO EXPLORE &nbsp;&nbsp; SCROLL TO EXPLORE &nbsp;&nbsp; SCROLL TO EXPLORE &nbsp;&nbsp;</h1>
+    </div>
+
+    <div class="header-2">
+      <h2>Built For<br>Performance</h2>
+    </div>
+
+    <div class="circular-mask"></div>
+
+    <div class="tooltips">
+      <div class="tooltip">
+        <div class="icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:2rem;height:2rem;">
+            <path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0
+                     4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0
+                     5h-2V5h2v3zM4 19h16v2H4z"/>
+          </svg>
+        </div>
+        <div class="divider"></div>
+        <h2 class="title">32 oz Capacity</h2>
+        <p class="description">Keeps drinks ice cold for 24 hours with triple-wall vacuum insulation.</p>
+      </div>
+
+      <div class="tooltip">
+        <div class="icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:2rem;height:2rem;">
+            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12
+                     5.16-1.26 9-6.45 9-12V5l-9-4z"/>
+          </svg>
+        </div>
+        <div class="divider"></div>
+        <h2 class="title">Leak Proof</h2>
+        <p class="description">Precision-engineered triple seal ensures zero leaks, every single time.</p>
+      </div>
+    </div>
+
+    <div class="model-container"></div>
+
+  </section>
+
+  <!-- Three.js ESM via importmap -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <!-- GSAP + ScrollTrigger — must load before module script -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!--
+    NOTE: type="module" scripts are deferred by default, so they run AFTER
+    the above synchronous <script> tags. GSAP will be available on window
+    by the time the module executes.
+  -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+@import url("https://fonts.cdnfonts.com/css/pp-neue-montreal");
+
+/* ── Reset ─────────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Base typography ────────────────────────────────────── */
+body {
+  font-family: "PP Neue Montreal", sans-serif;
+}
+
+h1 {
+  font-size: 4rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+h2 {
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 1.125;
+  letter-spacing: -0.03em;
+}
+
+p {
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* ── Section wrapper ─────────────────────────────────────
+   overflow:hidden here would trap fixed/absolute children,
+   so we rely on clip only if truly needed.
+   The section acts as the ScrollTrigger pin target.
+──────────────────────────────────────────────────────── */
+section {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  background-color: #e0dfdf;
+  color: black;
+  /* Removed overflow:hidden — it breaks position:fixed children.
+     Clipping is handled per-element where needed. */
+}
+
+/* ── Model canvas container ──────────────────────────────
+   Centered absolutely inside the pinned section.
+   top:50% + translateY(-50%) properly centers it vertically.
+──────────────────────────────────────────────────────── */
+.model-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* ── Header 1 — wide marquee strip ───────────────────────
+   200vw wide so it can scroll off-screen to the left.
+──────────────────────────────────────────────────────── */
+.header-1 {
+  position: relative;
+  width: 200vw;
+  height: 100svh;
+  transform: translateX(0%);
+  overflow: hidden;
+}
+
+/* ── Header 2 — overlay panel ────────────────────────────
+   Must NOT use position:fixed because the section itself
+   is pinned via GSAP ScrollTrigger (which uses position:fixed
+   internally). Using position:absolute keeps it inside the
+   pinned section and avoids double-fixed stacking issues.
+──────────────────────────────────────────────────────── */
+.header-2 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 150vw;
+  height: 100svh;
+  color: #e0dfdf;
+  z-index: 2;
+  overflow: hidden;
+}
+
+/* ── Shared flex layout for both headers ─────────────── */
+.header-1,
+.header-2 {
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+}
+
+/* ── Responsive headline sizing ─────────────────────────── */
+.header-1 h1,
+.header-2 h2 {
+  width: 100%;
+  font-size: 15vw;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+/* Marquee ONLY — must stay on one horizontal strip */
+.header-1 h1 {
+  white-space: nowrap;
+}
+
+/* ── Circular reveal mask ───────────────────────────────── */
+.circular-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #0d1117; /* Dark navy — gives contrast to the black bottle */
+  clip-path: circle(0% at 50% 50%);
+  z-index: 1;
+}
+
+/* ── Tooltips container ─────────────────────────────────── */
+.tooltips {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 75%;
+  height: 75%;
+  display: flex;
+  gap: 15rem;
+  z-index: 200;
+}
+
+/* ── Individual tooltip ─────────────────────────────────── */
+.tooltip {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: #e0dfdf;
+}
+
+.tooltip:nth-child(2) {
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+/* ── Divider line ───────────────────────────────────────── */
+.tooltip .divider {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background-color: #5f5f5f;
+  margin: 0.5rem 0;
+  transform: scaleX(0);
+}
+
+.tooltip:nth-child(1) .divider {
+  transform-origin: right center;
+}
+
+.tooltip:nth-child(2) .divider {
+  transform-origin: left center;
+}
+
+/* ── Icon ───────────────────────────────────────────────── */
+.tooltip .icon {
+  font-size: 2rem;
+  overflow: hidden;
+}
+
+/* ── Description color ──────────────────────────────────── */
+.tooltip .description {
+  color: #5f5f5f;
+}
+
+/* ── Second tooltip text alignment ─────────────────────── */
+.tooltip:nth-child(2) .icon,
+.tooltip:nth-child(2) .title,
+.tooltip .description {
+  width: 70%;
+}
+
+/* ── Split text clip structure ──────────────────────────── */
+.header-1 h1 .char,
+.tooltip .title .line,
+.tooltip .description .line {
+  display: inline-block;
+  overflow: hidden;
+}
+
+/* h2 lines animate as block-level rows, not inline chars */
+.header-2 h2 .line {
+  display: block;
+  overflow: hidden;
+}
+
+.header-1 h1 .char > span,
+.tooltip .icon > span,
+.tooltip .title .line > span,
+.tooltip .description .line > span,
+.header-2 h2 .line > span {
+  position: relative;
+  display: block;
+  will-change: transform;
+}
+
+/* ── Responsive — mobile ────────────────────────────────── */
+@media (max-width: 1000px) {
+  h1 {
+    text-align: center;
+    font-size: 2rem;
+  }
+
+  .tooltip .icon {
+    font-size: 1.5rem;
+  }
+
+  /* Full-height container so tooltips spread top ↕ bottom */
+  .tooltips {
+    width: 88%;
+    height: 88%;
+    flex-direction: column;
+    justify-content: space-between; /* tooltip 1 top, tooltip 2 bottom */
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  /* Both tooltips left-aligned on mobile */
+  .tooltip,
+  .tooltip:nth-child(2) {
+    width: 75%;
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+
+  /* Divider spans full tooltip width */
+  .tooltip .divider,
+  .tooltip:nth-child(2) .divider {
+    width: 100%;
+    transform-origin: left center; /* both grow left → right */
+  }
+
+  /* Remove right-align overrides from desktop */
+  .tooltip:nth-child(2) .icon,
+  .tooltip:nth-child(2) .title,
+  .tooltip .description {
+    width: 100%;
+    text-align: left;
+  }
+}
